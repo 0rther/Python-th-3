@@ -10,7 +10,7 @@ model.fit(X, y)
 try:
     so_gio = float(input("Nhập số giờ hằng ngày học của bạn: "))
     gio_hoc_moi = np.array((so_gio,)).reshape(-1, 1)
-    du_doan = np.clip(0,model.predict(gio_hoc_moi),10)
+    du_doan = np.clip(model.predict(gio_hoc_moi),0,10)
     print(f"Dự đoán điểm khi học {so_gio} giờ là: {round(du_doan.item(), 1)}")
 except ValueError:
     print("Vui lòng nhập một con số hợp lệ!")
